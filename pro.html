@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Casa Colorines · Los Colorines, San Pedro Garza García · Montana Realty Co.</title>
+<meta name="description" content="Residencia en venta: 444 m² de construcción, 4 recámaras, alberca y 21 paneles solares en Los Colorines, San Pedro Garza García. EB-WM6420 · Montana Realty Co." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+/* ══════════════════════════════════════════════════════
+   CASA COLORINES · «EJECUTIVO»
+   Sitio de listing profesional — estilo brokerage
+   internacional. Propuesta 3 · Fable 5
+   ══════════════════════════════════════════════════════ */
+
+:root {
+  --blanco: #FFFFFF;
+  --gris-1: #F6F7F8;
+  --gris-2: #E9EBED;
+  --carbon: #14181D;
+  --texto: #2A3038;
+  --texto-2: #5B6470;
+  --texto-3: #8B93A0;
+  --navy: #16324A;
+  --navy-2: #0F2334;
+  --oro: #A8823F;
+  --linea: #E1E4E8;
+  --serif: 'Source Serif 4', Georgia, serif;
+  --sans: 'Archivo', 'Helvetica Neue', sans-serif;
+  --maxw: 1280px;
+  --pad: clamp(18px, 4vw, 48px);
+  --radio: 6px;
+  --sombra: 0 1px 2px rgba(20, 24, 29, 0.05), 0 8px 32px rgba(20, 24, 29, 0.07);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--blanco);
+  color: var(--texto);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+img, video { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+
+.wrap { max-width: var(--maxw); margin: 0 auto; padding-left: var(--pad); padding-right: var(--pad); }
+
+/* ══════════════════════════════════════════════════════
+   TOP BAR + NAV
+   ══════════════════════════════════════════════════════ */
+.topbar {
+  background: var(--navy-2);
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+.topbar__inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+.topbar__tag { color: var(--oro); font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; font-size: 11px; }
+.topbar__links { display: flex; gap: 24px; }
+.topbar__links a:hover { color: #fff; }
+
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--linea);
+}
+.nav__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-top: 16px;
+  padding-bottom: 16px;
+}
+.nav__brand { display: flex; flex-direction: column; line-height: 1.2; }
+.nav__logo {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 19px;
+  color: var(--carbon);
+  letter-spacing: 0.01em;
+}
+.nav__logo-sub {
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--texto-3);
+}
+.nav__links {
+  display: flex;
+  gap: 28px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--texto-2);
+}
+.nav__links a { padding: 6px 0; border-bottom: 2px solid transparent; transition: all 0.2s; }
+.nav__links a:hover { color: var(--carbon); border-bottom-color: var(--oro); }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: var(--radio);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: all 0.2s;
+  border: 1px solid transparent;
+  text-align: center;
+}
+.btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+.btn--navy { background: var(--navy); color: #fff; }
+.btn--navy:hover { background: var(--navy-2); }
+.btn--line { border-color: var(--linea); color: var(--texto); background: #fff; }
+.btn--line:hover { border-color: var(--navy); color: var(--navy); }
+.btn--wa { background: #1FAF54; color: #fff; }
+.btn--wa:hover { background: #179244; }
+.btn--block { width: 100%; }
+
+@media (max-width: 900px) {
+  .nav__links { display: none; }
+  .topbar__links { display: none; }
+}
+
+/* ══════════════════════════════════════════════════════
+   ENCABEZADO DEL LISTING
+   ══════════════════════════════════════════════════════ */
+.head { padding-top: 32px; padding-bottom: 20px; }
+.head__crumbs {
+  font-size: 12px;
+  color: var(--texto-3);
+  margin-bottom: 14px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.head__crumbs a:hover { color: var(--navy); text-decoration: underline; }
+.head__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.head__title {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(28px, 4vw, 44px);
+  line-height: 1.1;
+  color: var(--carbon);
+  margin-bottom: 6px;
+}
+.head__addr {
+  color: var(--texto-2);
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.head__addr svg { width: 15px; height: 15px; color: var(--oro); }
+.head__badges { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+.badge {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 5px 10px;
+  border-radius: 4px;
+  background: var(--gris-1);
+  color: var(--texto-2);
+  border: 1px solid var(--linea);
+}
+.badge--verde { background: #EDF7F0; color: #17703A; border-color: #CBE8D4; }
+.badge--oro { background: #FAF5EA; color: #8A6A2B; border-color: #EBDDBE; }
+
+.head__price {
+  text-align: right;
+}
+.head__price-v {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(26px, 3.4vw, 40px);
+  color: var(--carbon);
+  line-height: 1.1;
+}
+.head__price-v small { font-size: 0.45em; font-family: var(--sans); font-weight: 600; color: var(--texto-3); letter-spacing: 0.1em; }
+.head__price-sub { font-size: 12px; color: var(--texto-3); margin-top: 4px; }
+
+/* ══════════════════════════════════════════════════════
+   MOSAICO DE FOTOS (hero de listing)
+   ══════════════════════════════════════════════════════ */
+.mosaic {
+  padding-bottom: 40px;
+}
+.mosaic__grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  grid-template-rows: repeat(2, minmax(180px, 240px));
+  gap: 10px;
+  border-radius: 10px;
+  overflow: hidden;
+  position: relative;
+}
+.mosaic__item { position: relative; overflow: hidden; cursor: pointer; background: var(--gris-2); }
+.mosaic__item img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.mosaic__item:hover img { transform: scale(1.04); }
+.mosaic__item--main { grid-row: span 2; }
+.mosaic__all {
+  position: absolute;
+  bottom: 14px;
+  right: 14px;
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--carbon);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 10px 16px;
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: background 0.2s;
+}
+.mosaic__all:hover { background: #fff; }
+.mosaic__all svg { width: 15px; height: 15px; }
+@media (max-width: 800px) {
+  .mosaic__grid { grid-template-columns: 1fr 1fr; grid-template-rows: 220px 130px; }
+  .mosaic__item--main { grid-column: span 2; grid-row: 1; }
+  .mosaic__item:nth-child(n+4) { display: none; }
+}
+
+/* ══════════════════════════════════════════════════════
+   LAYOUT PRINCIPAL — contenido + sidebar
+   ══════════════════════════════════════════════════════ */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: clamp(28px, 4vw, 56px);
+  align-items: start;
+  padding-bottom: 80px;
+}
+@media (max-width: 980px) {
+  .layout { grid-template-columns: 1fr; }
+}
+
+/* ─── stats clave ─── */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border: 1px solid var(--linea);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 40px;
+}
+.stat {
+  padding: 18px 16px;
+  border-right: 1px solid var(--linea);
+  background: var(--gris-1);
+}
+.stat:last-child { border-right: none; }
+.stat__v {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 24px;
+  color: var(--carbon);
+  line-height: 1.1;
+}
+.stat__k {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--texto-3);
+  margin-top: 4px;
+}
+@media (max-width: 640px) {
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .stat:nth-child(2) { border-right: none; }
+  .stat:nth-child(-n+2) { border-bottom: 1px solid var(--linea); }
+}
+
+/* ─── secciones del contenido ─── */
+.sec { margin-bottom: 48px; scroll-margin-top: 90px; }
+.sec__title {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 24px;
+  color: var(--carbon);
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--carbon);
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+}
+.sec__title small {
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: 12px;
+  color: var(--texto-3);
+  letter-spacing: 0.06em;
+}
+
+.sec p { color: var(--texto-2); margin-bottom: 14px; max-width: 70ch; }
+.sec p strong { color: var(--texto); font-weight: 600; }
+
+/* checklist de características */
+.checks {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px 24px;
+  list-style: none;
+}
+.checks li {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--gris-2);
+  font-size: 14px;
+  color: var(--texto-2);
+}
+.checks svg { width: 14px; height: 14px; color: var(--oro); flex-shrink: 0; transform: translateY(2px); }
+@media (max-width: 800px) { .checks { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 540px) { .checks { grid-template-columns: 1fr; } }
+
+/* tabla de especificaciones */
+.tabla { width: 100%; border-collapse: collapse; font-size: 14px; }
+.tabla tr { border-bottom: 1px solid var(--gris-2); }
+.tabla tr:nth-child(odd) { background: var(--gris-1); }
+.tabla th, .tabla td { text-align: left; padding: 11px 14px; }
+.tabla th {
+  font-weight: 500;
+  color: var(--texto-3);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  width: 45%;
+}
+.tabla td { color: var(--texto); font-weight: 500; }
+.tabla td em { font-style: normal; color: var(--oro); font-weight: 600; }
+
+/* video */
+.video-frame {
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: var(--sombra);
+  background: #000;
+}
+.video-frame video { width: 100%; height: auto; }
+.video-note { font-size: 12px; color: var(--texto-3); margin-top: 10px; }
+
+/* galería grid */
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.galeria__item {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  background: var(--gris-2);
+}
+.galeria__item img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.galeria__item:hover img { transform: scale(1.05); }
+.galeria__item figcaption {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  padding: 24px 12px 10px;
+  background: linear-gradient(180deg, transparent, rgba(20, 24, 29, 0.72));
+  color: #fff;
+  font-size: 12px;
+  font-weight: 500;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.galeria__item:hover figcaption { opacity: 1; }
+@media (max-width: 640px) { .galeria { grid-template-columns: repeat(2, 1fr); } }
+
+/* mapa */
+.mapa {
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--linea);
+  aspect-ratio: 16 / 8;
+}
+.mapa iframe { width: 100%; height: 100%; border: none; }
+.mapa-puntos {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px 24px;
+  list-style: none;
+  font-size: 14px;
+  color: var(--texto-2);
+}
+.mapa-puntos li { display: flex; gap: 10px; align-items: baseline; padding: 6px 0; }
+.mapa-puntos li::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--oro); flex-shrink: 0; transform: translateY(-2px); }
+@media (max-width: 560px) { .mapa-puntos { grid-template-columns: 1fr; } }
+
+/* ══════════════════════════════════════════════════════
+   SIDEBAR — tarjeta de contacto fija
+   ══════════════════════════════════════════════════════ */
+.aside { position: sticky; top: 86px; display: flex; flex-direction: column; gap: 16px; }
+
+.card {
+  background: #fff;
+  border: 1px solid var(--linea);
+  border-radius: 12px;
+  box-shadow: var(--sombra);
+  padding: 24px;
+}
+.card__price {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 30px;
+  color: var(--carbon);
+  line-height: 1.1;
+}
+.card__price small { font-size: 0.45em; font-family: var(--sans); font-weight: 600; color: var(--texto-3); letter-spacing: 0.1em; }
+.card__sub { font-size: 12px; color: var(--texto-3); margin: 4px 0 18px; }
+
+.card__agente {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+  border-top: 1px solid var(--gris-2);
+  border-bottom: 1px solid var(--gris-2);
+  margin-bottom: 18px;
+}
+.card__avatar {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: var(--navy);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+.card__agente-nombre { font-weight: 600; font-size: 14px; color: var(--carbon); }
+.card__agente-rol { font-size: 12px; color: var(--texto-3); }
+
+.field { margin-bottom: 12px; }
+.field label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--texto-3);
+  margin-bottom: 6px;
+}
+.field input, .field select, .field textarea {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid var(--linea);
+  border-radius: var(--radio);
+  font-family: var(--sans);
+  font-size: 14px;
+  color: var(--texto);
+  background: #fff;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.field input:focus, .field select:focus, .field textarea:focus {
+  border-color: var(--navy);
+  box-shadow: 0 0 0 3px rgba(22, 50, 74, 0.08);
+}
+.field textarea { resize: vertical; min-height: 72px; }
+
+.card__nota {
+  font-size: 11px;
+  color: var(--texto-3);
+  text-align: center;
+  margin-top: 10px;
+  line-height: 1.5;
+}
+
+.card--dato { display: flex; flex-direction: column; gap: 10px; font-size: 13px; color: var(--texto-2); }
+.card--dato a { display: flex; align-items: center; gap: 10px; font-weight: 500; color: var(--texto); }
+.card--dato a:hover { color: var(--navy); }
+.card--dato svg { width: 15px; height: 15px; color: var(--oro); }
+
+@media (max-width: 980px) {
+  .aside { position: static; }
+}
+
+/* ══════════════════════════════════════════════════════
+   FRANJA CTA + FOOTER
+   ══════════════════════════════════════════════════════ */
+.cta-strip {
+  background: var(--navy-2);
+  color: #fff;
+  padding: 56px 0;
+}
+.cta-strip__inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.cta-strip h2 {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(22px, 3vw, 32px);
+  margin-bottom: 6px;
+}
+.cta-strip p { color: rgba(255, 255, 255, 0.72); font-size: 14px; max-width: 52ch; }
+.cta-strip .btn--wa { padding: 14px 26px; }
+
+.foot {
+  background: var(--carbon);
+  color: rgba(255, 255, 255, 0.65);
+  padding: 40px 0 28px;
+  font-size: 13px;
+}
+.foot__inner {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.foot__logo { font-family: var(--serif); font-weight: 600; font-size: 17px; color: #fff; }
+.foot__links { display: flex; gap: 22px; flex-wrap: wrap; }
+.foot__links a:hover { color: #fff; }
+
+/* ══════════════════════════════════════════════════════
+   LIGHTBOX
+   ══════════════════════════════════════════════════════ */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(12, 15, 19, 0.95);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+.lightbox.active { opacity: 1; pointer-events: all; }
+.lightbox__close {
+  position: absolute;
+  top: 18px; right: 18px;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  z-index: 2;
+  padding: 10px;
+}
+.lightbox__stage {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 20px 20px;
+}
+.lightbox__stage img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 4px; }
+.lightbox__bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 13px;
+}
+.lightbox__bar button {
+  color: #fff;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  padding: 8px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: var(--radio);
+  transition: background 0.2s;
+}
+.lightbox__bar button:hover { background: rgba(255, 255, 255, 0.12); }
+
+/* reveals sobrios */
+.r { opacity: 0; transform: translateY(18px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.r.in { opacity: 1; transform: translateY(0); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="check" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 21s-7-5.1-7-11a7 7 0 1114 0c0 5.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="fotos" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="10" r="1.6" fill="currentColor"/><path d="M4 17l5-4 3 2 4-3 4 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="tel" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M5 4h4l2 5-2.5 1.5a12 12 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 7l9 6 9-6" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.693.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
+  </defs>
+</svg>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="wrap topbar__inner">
+    <span class="topbar__tag">Exclusiva · EB-WM6420</span>
+    <div class="topbar__links">
+      <a href="tel:+528123532365">+52 81 2353 2365</a>
+      <a href="mailto:contacto@montana-realty-co.com">contacto@montana-realty-co.com</a>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="wrap nav__inner">
+    <a href="#" class="nav__brand">
+      <span class="nav__logo">Montana Realty Co.</span>
+      <span class="nav__logo-sub">San Pedro Garza García</span>
+    </a>
+    <div class="nav__links">
+      <a href="#descripcion">Descripción</a>
+      <a href="#caracteristicas">Características</a>
+      <a href="#video">Video</a>
+      <a href="#galeria">Galería</a>
+      <a href="#ubicacion">Ubicación</a>
+    </div>
+    <a href="#contacto" class="btn btn--navy">Agendar visita</a>
+  </div>
+</nav>
+
+<!-- ENCABEZADO -->
+<header class="head wrap">
+  <div class="head__crumbs">
+    <a href="https://montanaweb.vercel.app/" target="_blank" rel="noopener">Inicio</a> <span>/</span>
+    <a href="https://montanaweb.vercel.app/propiedades.html" target="_blank" rel="noopener">Propiedades</a> <span>/</span>
+    <span>Casa Colorines</span>
+  </div>
+  <div class="head__row">
+    <div>
+      <h1 class="head__title">Casa Colorines</h1>
+      <div class="head__addr">
+        <svg><use href="#pin"/></svg>
+        Los Colorines, San Pedro Garza García, N.L.
+      </div>
+      <div class="head__badges">
+        <span class="badge badge--verde">En venta</span>
+        <span class="badge badge--oro">Esquina · doble frente</span>
+        <span class="badge">Excelente condición</span>
+        <span class="badge">ID EB-WM6420</span>
+      </div>
+    </div>
+    <div class="head__price">
+      <div class="head__price-v">$26,900,000 <small>MXN</small></div>
+      <div class="head__price-sub">$60,585 / m² de construcción</div>
+    </div>
+  </div>
+</header>
+
+<!-- MOSAICO -->
+<section class="mosaic wrap">
+  <div class="mosaic__grid">
+    <figure class="mosaic__item mosaic__item--main" data-idx="0">
+      <img src="img/sala-doble-altura.jpg" alt="Doble sala de doble altura" />
+    </figure>
+    <figure class="mosaic__item" data-idx="10">
+      <img src="img/alberca-noche.jpg" alt="Alberca al anochecer" />
+    </figure>
+    <figure class="mosaic__item" data-idx="2">
+      <img src="img/puertas-vestibulo.jpg" alt="Vestíbulo" />
+    </figure>
+    <figure class="mosaic__item" data-idx="5">
+      <img src="img/cocina-granito.jpg" alt="Cocina" />
+    </figure>
+    <figure class="mosaic__item" data-idx="9">
+      <img src="img/terraza-barra.jpg" alt="Terraza con asador" />
+    </figure>
+    <button class="mosaic__all" id="verFotos">
+      <svg><use href="#fotos"/></svg>
+      Ver las 13 fotos
+    </button>
+  </div>
+</section>
+
+<!-- LAYOUT PRINCIPAL -->
+<div class="layout wrap">
+  <main>
+
+    <!-- STATS -->
+    <div class="stats r">
+      <div class="stat"><div class="stat__v">4</div><div class="stat__k">Recámaras</div></div>
+      <div class="stat"><div class="stat__v">4.5</div><div class="stat__k">Baños</div></div>
+      <div class="stat"><div class="stat__v">444 m²</div><div class="stat__k">Construcción</div></div>
+      <div class="stat"><div class="stat__v">397 m²</div><div class="stat__k">Terreno</div></div>
+    </div>
+
+    <!-- DESCRIPCIÓN -->
+    <section class="sec r" id="descripcion">
+      <h2 class="sec__title">Descripción <small>Ficha oficial EB-WM6420</small></h2>
+      <p>
+        <strong>Casa Colorines reúne amplitud, privacidad y una distribución pensada para
+        disfrutar cada espacio.</strong> Ubicada en esquina con doble frente, sobre una calle
+        privada y tranquila, la residencia se encuentra en un excelente estado de conservación.
+      </p>
+      <p>
+        La planta baja recibe con un amplio recibidor que conecta con una doble sala de doble
+        altura y comedor, además de antecomedor, cocina con cubiertas de granito, alacena,
+        lavandería y un estudio / family room con baño completo, el cual puede adaptarse
+        fácilmente como una cuarta recámara. En el exterior se integran la terraza, alberca,
+        asador, barra de servicio, áreas abiertas y techadas, cuarto de servicio con baño
+        completo, bodega y espacios de almacenamiento.
+      </p>
+      <p>
+        En la planta alta se distribuyen tres recámaras, todas con baño completo; la principal
+        y una de las secundarias cuentan con vestidor. La residencia incorpora pisos italianos,
+        duela y escaleras de madera sólida, amplios ventanales, clima central dividido en tres
+        zonas, 21 paneles solares y cisterna.
+      </p>
+    </section>
+
+    <!-- CARACTERÍSTICAS -->
+    <section class="sec r" id="caracteristicas">
+      <h2 class="sec__title">Características <small>20 amenidades</small></h2>
+      <ul class="checks">
+        <li><svg><use href="#check"/></svg>Alberca</li>
+        <li><svg><use href="#check"/></svg>Terraza</li>
+        <li><svg><use href="#check"/></svg>Parrilla / asador</li>
+        <li><svg><use href="#check"/></svg>Recámara en planta baja</li>
+        <li><svg><use href="#check"/></svg>Vestidor</li>
+        <li><svg><use href="#check"/></svg>Cocina equipada</li>
+        <li><svg><use href="#check"/></svg>Aire acondicionado</li>
+        <li><svg><use href="#check"/></svg>Calefacción</li>
+        <li><svg><use href="#check"/></svg>Chimenea</li>
+        <li><svg><use href="#check"/></svg>Cisterna</li>
+        <li><svg><use href="#check"/></svg>Hidroneumático</li>
+        <li><svg><use href="#check"/></svg>Paneles solares (21)</li>
+        <li><svg><use href="#check"/></svg>Estacionamiento techado</li>
+        <li><svg><use href="#check"/></svg>Estacionamiento de visitas</li>
+        <li><svg><use href="#check"/></svg>Facilidad para estacionarse</li>
+        <li><svg><use href="#check"/></svg>Alarma</li>
+        <li><svg><use href="#check"/></svg>Circuito cerrado</li>
+        <li><svg><use href="#check"/></svg>Conmutador</li>
+        <li><svg><use href="#check"/></svg>Cuarto de servicio</li>
+        <li><svg><use href="#check"/></svg>Bodega</li>
+      </ul>
+    </section>
+
+    <!-- ESPECIFICACIONES -->
+    <section class="sec r" id="especificaciones">
+      <h2 class="sec__title">Especificaciones</h2>
+      <table class="tabla">
+        <tr><th>Precio de venta</th><td>$26,900,000 MXN</td></tr>
+        <tr><th>Superficie de construcción</th><td>444 m²</td></tr>
+        <tr><th>Superficie de terreno</th><td>397 m²</td></tr>
+        <tr><th>Frente del terreno</th><td>29.04 m</td></tr>
+        <tr><th>Fondo del terreno</th><td>31.57 m</td></tr>
+        <tr><th>Posición del lote</th><td><em>Esquina con doble frente</em></td></tr>
+        <tr><th>Niveles</th><td>2</td></tr>
+        <tr><th>Recámaras</th><td>4 (una en planta baja, adaptable)</td></tr>
+        <tr><th>Baños completos / medios</th><td>4 / 1</td></tr>
+        <tr><th>Estacionamientos</th><td>4 (techados + visitas)</td></tr>
+        <tr><th>Clima</th><td>Central, dividido en 3 zonas</td></tr>
+        <tr><th>Energía</th><td><em>21 paneles solares</em></td></tr>
+        <tr><th>Condición</th><td>Excelente</td></tr>
+        <tr><th>ID del listing</th><td>EB-WM6420</td></tr>
+      </table>
+    </section>
+
+    <!-- VIDEO -->
+    <section class="sec r" id="video">
+      <h2 class="sec__title">Recorrido en video <small>1:26 min</small></h2>
+      <div class="video-frame">
+        <video controls playsinline preload="metadata" poster="img/hero-poster.jpg">
+          <source src="colorines-hero.mp4" type="video/mp4" />
+        </video>
+      </div>
+      <p class="video-note">Recorrido oficial de la propiedad · Montana Realty Co.</p>
+    </section>
+
+    <!-- GALERÍA -->
+    <section class="sec r" id="galeria">
+      <h2 class="sec__title">Galería <small>13 fotografías</small></h2>
+      <div class="galeria" id="galeriaGrid">
+        <figure class="galeria__item" data-idx="0"><img src="img/sala-doble-altura.jpg" alt="Doble sala de doble altura" loading="lazy" /><figcaption>Doble sala · doble altura</figcaption></figure>
+        <figure class="galeria__item" data-idx="1"><img src="img/recibidor-arte.jpg" alt="Recibidor" loading="lazy" /><figcaption>Recibidor</figcaption></figure>
+        <figure class="galeria__item" data-idx="2"><img src="img/puertas-vestibulo.jpg" alt="Vestíbulo" loading="lazy" /><figcaption>Vestíbulo</figcaption></figure>
+        <figure class="galeria__item" data-idx="3"><img src="img/comedor-formal.jpg" alt="Comedor formal" loading="lazy" /><figcaption>Comedor formal</figcaption></figure>
+        <figure class="galeria__item" data-idx="4"><img src="img/antecomedor.jpg" alt="Antecomedor" loading="lazy" /><figcaption>Antecomedor</figcaption></figure>
+        <figure class="galeria__item" data-idx="5"><img src="img/cocina-granito.jpg" alt="Cocina" loading="lazy" /><figcaption>Cocina · granito</figcaption></figure>
+        <figure class="galeria__item" data-idx="6"><img src="img/desayunador-atardecer.jpg" alt="Desayunador" loading="lazy" /><figcaption>Desayunador</figcaption></figure>
+        <figure class="galeria__item" data-idx="7"><img src="img/estudio-biblioteca.jpg" alt="Estudio" loading="lazy" /><figcaption>Estudio / family room</figcaption></figure>
+        <figure class="galeria__item" data-idx="8"><img src="img/estancia-ventanal.jpg" alt="Estancia" loading="lazy" /><figcaption>Estancia</figcaption></figure>
+        <figure class="galeria__item" data-idx="9"><img src="img/terraza-barra.jpg" alt="Terraza" loading="lazy" /><figcaption>Terraza · asador</figcaption></figure>
+        <figure class="galeria__item" data-idx="10"><img src="img/alberca-noche.jpg" alt="Alberca" loading="lazy" /><figcaption>Alberca</figcaption></figure>
+        <figure class="galeria__item" data-idx="11"><img src="img/recamara-principal.jpg" alt="Recámara principal" loading="lazy" /><figcaption>Recámara principal</figcaption></figure>
+        <figure class="galeria__item" data-idx="12"><img src="img/bano-principal.jpg" alt="Baño principal" loading="lazy" /><figcaption>Baño principal</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- UBICACIÓN -->
+    <section class="sec r" id="ubicacion">
+      <h2 class="sec__title">Ubicación <small>Los Colorines · SPGG</small></h2>
+      <div class="mapa">
+        <iframe src="https://maps.google.com/maps?q=Los%20Colorines,%20San%20Pedro%20Garza%20Garc%C3%ADa,%20Nuevo%20Le%C3%B3n&t=&z=15&ie=UTF8&iwloc=&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa de Los Colorines, San Pedro Garza García"></iframe>
+      </div>
+      <ul class="mapa-puntos">
+        <li>Conexión a Av. Vasconcelos</li>
+        <li>Cerca de Calzada del Valle</li>
+        <li>A minutos de Centrito Valle</li>
+        <li>Colegios y hospitales cercanos</li>
+        <li>A faldas del Parque Ecológico Chipinque</li>
+        <li>Calle privada y tranquila</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <!-- SIDEBAR -->
+  <aside class="aside" id="contacto">
+    <div class="card">
+      <div class="card__price">$26,900,000 <small>MXN</small></div>
+      <div class="card__sub">Precio en venta · trato directo</div>
+
+      <div class="card__agente">
+        <div class="card__avatar">MR</div>
+        <div>
+          <div class="card__agente-nombre">Montana Realty Co.</div>
+          <div class="card__agente-rol">Asesor exclusivo del listing</div>
+        </div>
+      </div>
+
+      <form id="formLead">
+        <div class="field">
+          <label for="c_nombre">Nombre *</label>
+          <input type="text" id="c_nombre" placeholder="Tu nombre" required />
+        </div>
+        <div class="field">
+          <label for="c_tel">WhatsApp *</label>
+          <input type="tel" id="c_tel" placeholder="+52 81 0000 0000" required />
+        </div>
+        <div class="field">
+          <label for="c_cuando">¿Cuándo te gustaría visitar?</label>
+          <select id="c_cuando">
+            <option value="">Selecciona</option>
+            <option>Esta semana</option>
+            <option>La siguiente semana</option>
+            <option>En 2-3 semanas</option>
+            <option>Solo quiero información</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="c_msg">Mensaje</label>
+          <textarea id="c_msg" placeholder="Me interesa Casa Colorines, quisiera agendar una visita."></textarea>
+        </div>
+        <button type="submit" class="btn btn--wa btn--block">
+          <svg><use href="#wa"/></svg>
+          Contactar por WhatsApp
+        </button>
+        <div class="card__nota">
+          Sin spam. Tu mensaje se abre en tu propio WhatsApp,<br>listo para enviar al asesor.
+        </div>
+      </form>
+    </div>
+
+    <div class="card card--dato">
+      <a href="tel:+528123532365"><svg><use href="#tel"/></svg>+52 81 2353 2365</a>
+      <a href="mailto:contacto@montana-realty-co.com"><svg><use href="#mail"/></svg>contacto@montana-realty-co.com</a>
+      <a href="https://maps.google.com/?q=Los+Colorines,+San+Pedro+Garza+García" target="_blank" rel="noopener"><svg><use href="#pin"/></svg>Los Colorines, SPGG</a>
+    </div>
+  </aside>
+</div>
+
+<!-- CTA STRIP -->
+<section class="cta-strip">
+  <div class="wrap cta-strip__inner">
+    <div>
+      <h2>¿Te interesa Casa Colorines?</h2>
+      <p>Las visitas se agendan con cita previa. Un asesor de Montana Realty te acompaña personalmente en el recorrido.</p>
+    </div>
+    <a class="btn btn--wa" href="https://wa.me/528123532365?text=Hola%2C%20me%20interesa%20Casa%20Colorines%20(EB-WM6420).%20Me%20gustar%C3%ADa%20agendar%20una%20visita." target="_blank" rel="noopener">
+      <svg><use href="#wa"/></svg>
+      Agendar por WhatsApp
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="foot">
+  <div class="wrap foot__inner">
+    <div>
+      <div class="foot__logo">Montana Realty Co.</div>
+      <div>© 2026 · San Pedro Garza García, N.L. · EB-WM6420</div>
+    </div>
+    <div class="foot__links">
+      <a href="https://montanaweb.vercel.app/" target="_blank" rel="noopener">Sitio principal</a>
+      <a href="https://montanaweb.vercel.app/propiedades.html" target="_blank" rel="noopener">Más propiedades</a>
+      <a href="index.html">Versión editorial</a>
+      <a href="fable.html">Versión dossier</a>
+    </div>
+  </div>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox__close" id="lbClose">Cerrar ✕</button>
+  <div class="lightbox__stage"><img src="" id="lbImg" alt="Fotografía ampliada" /></div>
+  <div class="lightbox__bar">
+    <button id="lbPrev">← Anterior</button>
+    <span id="lbCount">1 / 13</span>
+    <button id="lbNext">Siguiente →</button>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════
+// GALERÍA + LIGHTBOX
+// ═══════════════════════════════════════════
+const fotos = [
+  ['img/sala-doble-altura.jpg', 'Doble sala · doble altura'],
+  ['img/recibidor-arte.jpg', 'Recibidor'],
+  ['img/puertas-vestibulo.jpg', 'Vestíbulo'],
+  ['img/comedor-formal.jpg', 'Comedor formal'],
+  ['img/antecomedor.jpg', 'Antecomedor'],
+  ['img/cocina-granito.jpg', 'Cocina · granito'],
+  ['img/desayunador-atardecer.jpg', 'Desayunador'],
+  ['img/estudio-biblioteca.jpg', 'Estudio / family room'],
+  ['img/estancia-ventanal.jpg', 'Estancia'],
+  ['img/terraza-barra.jpg', 'Terraza · asador'],
+  ['img/alberca-noche.jpg', 'Alberca'],
+  ['img/recamara-principal.jpg', 'Recámara principal'],
+  ['img/bano-principal.jpg', 'Baño principal'],
+];
+
+const lightbox = document.getElementById('lightbox');
+const lbImg = document.getElementById('lbImg');
+const lbCount = document.getElementById('lbCount');
+let idx = 0;
+
+function openLB(i) {
+  idx = i;
+  updateLB();
+  lightbox.classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+function closeLB() {
+  lightbox.classList.remove('active');
+  document.body.style.overflow = '';
+}
+function updateLB() {
+  lbImg.src = fotos[idx][0];
+  lbImg.alt = fotos[idx][1];
+  lbCount.textContent = (idx + 1) + ' / ' + fotos.length;
+}
+
+document.querySelectorAll('[data-idx]').forEach(el => {
+  el.addEventListener('click', () => openLB(parseInt(el.dataset.idx, 10)));
+});
+document.getElementById('verFotos').addEventListener('click', () => openLB(0));
+document.getElementById('lbClose').addEventListener('click', closeLB);
+document.getElementById('lbPrev').addEventListener('click', () => { idx = (idx - 1 + fotos.length) % fotos.length; updateLB(); });
+document.getElementById('lbNext').addEventListener('click', () => { idx = (idx + 1) % fotos.length; updateLB(); });
+lightbox.addEventListener('click', (e) => {
+  if (e.target === lightbox || e.target.classList.contains('lightbox__stage')) closeLB();
+});
+document.addEventListener('keydown', (e) => {
+  if (!lightbox.classList.contains('active')) return;
+  if (e.key === 'Escape') closeLB();
+  if (e.key === 'ArrowLeft') document.getElementById('lbPrev').click();
+  if (e.key === 'ArrowRight') document.getElementById('lbNext').click();
+});
+
+// ═══════════════════════════════════════════
+// FORM → WhatsApp
+// ═══════════════════════════════════════════
+document.getElementById('formLead').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const nombre = document.getElementById('c_nombre').value.trim();
+  const tel    = document.getElementById('c_tel').value.trim();
+  const cuando = document.getElementById('c_cuando').value;
+  const msg    = document.getElementById('c_msg').value.trim();
+
+  const lines = [
+    '*Lead de Casa Colorines* (EB-WM6420)',
+    '',
+    `*Nombre:* ${nombre}`,
+    `*Teléfono:* ${tel}`,
+    cuando ? `*Visita:* ${cuando}` : null,
+    msg ? `*Mensaje:* ${msg}` : null,
+  ].filter(Boolean);
+
+  window.open('https://wa.me/528123532365?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
+});
+
+// ═══════════════════════════════════════════
+// REVEALS sobrios
+// ═══════════════════════════════════════════
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.r').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>

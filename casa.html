@@ -1,0 +1,1429 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Casa Colorines · Una casa pensada como un todo · Montana Realty Co.</title>
+<meta name="description" content="Casa Colorines: 444 m² de luz, madera, agua y energía en Los Colorines, San Pedro Garza García. EB-WM6420 · Montana Realty Co." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+<style>
+/* ══════════════════════════════════════════════════════
+   CASA COLORINES · «HOLÍSTICO»
+   Video primero, palabras después. La casa como un todo:
+   luz · tierra · agua · energía · descanso.
+   Propuesta 4 · Fable 5
+   ══════════════════════════════════════════════════════ */
+
+:root {
+  --arena: #F5F2EC;       /* fondo hueso cálido */
+  --arena-2: #EDE8DE;     /* paneles */
+  --blanco: #FFFFFF;
+  --tierra: #29261F;      /* tinta piedra oscura */
+  --tierra-2: #5D584D;
+  --tierra-3: #97917F;
+  --barro: #A9714B;       /* acento barro cocido */
+  --barro-2: #8A5836;
+  --linea: rgba(41, 38, 31, 0.12);
+  --linea-2: rgba(41, 38, 31, 0.3);
+  --display: 'Marcellus', 'Times New Roman', serif;
+  --sans: 'Manrope', system-ui, sans-serif;
+  --maxw: 1400px;
+  --pad: clamp(20px, 5vw, 64px);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--arena);
+  color: var(--tierra);
+  font-family: var(--sans);
+  font-weight: 300;
+  font-size: 16px;
+  line-height: 1.7;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: var(--barro); color: #fff; }
+
+img, video { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+
+.wrap { max-width: var(--maxw); margin: 0 auto; padding-left: var(--pad); padding-right: var(--pad); }
+
+/* ══════════════════════════════════════════════════════
+   NAV — transparente sobre el video, sólida al bajar
+   ══════════════════════════════════════════════════════ */
+.nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px var(--pad);
+  transition: background 0.5s ease, box-shadow 0.5s ease, padding 0.4s ease;
+  color: #fff;
+}
+.nav.solid {
+  background: rgba(245, 242, 236, 0.94);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 1px 0 var(--linea);
+  color: var(--tierra);
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+.nav__logo {
+  font-family: var(--display);
+  font-size: 17px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.nav__links {
+  display: flex;
+  gap: 30px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.92;
+}
+.nav__links a { transition: opacity 0.25s; }
+.nav__links a:hover { opacity: 0.6; }
+.nav__cta {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 10px 20px;
+  border: 1px solid currentColor;
+  border-radius: 99px;
+  transition: all 0.3s;
+}
+.nav.solid .nav__cta:hover { background: var(--tierra); color: var(--arena); }
+.nav:not(.solid) .nav__cta:hover { background: #fff; color: var(--tierra); }
+@media (max-width: 860px) { .nav__links { display: none; } }
+
+/* ══════════════════════════════════════════════════════
+   HERO — solo el video. Sin palabras.
+   ══════════════════════════════════════════════════════ */
+.hero {
+  position: relative;
+  height: 100svh;
+  overflow: hidden;
+  background: #16120D;
+}
+.hero__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+  opacity: 0;
+  animation: heroIn 2s 0.2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+@keyframes heroIn {
+  from { opacity: 0; transform: scale(1.06); }
+  to   { opacity: 1; transform: scale(1); }
+}
+.hero__degradado {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(22, 18, 13, 0.34) 0%, transparent 26%, transparent 72%, rgba(245, 242, 236, 1) 100%);
+  pointer-events: none;
+}
+.hero__cue {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--tierra);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  opacity: 0;
+  animation: cueIn 1.4s 2s ease forwards;
+}
+.hero__cue::after {
+  content: '';
+  width: 1px;
+  height: 42px;
+  background: linear-gradient(to bottom, var(--barro), transparent);
+  animation: respira 2.6s ease-in-out infinite;
+}
+@keyframes cueIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes respira {
+  0%, 100% { transform: scaleY(0.55); opacity: 0.4; transform-origin: top; }
+  50%      { transform: scaleY(1); opacity: 1; }
+}
+
+/* ══════════════════════════════════════════════════════
+   TÍTULO — aparece después del video
+   ══════════════════════════════════════════════════════ */
+.titulo {
+  padding: clamp(56px, 8vw, 96px) var(--pad) clamp(44px, 6vw, 72px);
+  text-align: center;
+}
+.titulo__eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: var(--barro);
+  margin-bottom: 26px;
+}
+.titulo__h1 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(52px, 10vw, 150px);
+  line-height: 1.02;
+  letter-spacing: 0.02em;
+  color: var(--tierra);
+}
+.titulo__h1 .palabra {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+.titulo__h1 .palabra span {
+  display: inline-block;
+  transform: translateY(110%);
+  transition: transform 1.1s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.titulo__h1.in .palabra:nth-child(1) span { transition-delay: 0.05s; }
+.titulo__h1.in .palabra:nth-child(2) span { transition-delay: 0.18s; }
+.titulo__h1.in .palabra span { transform: translateY(0); }
+
+.titulo__linea {
+  width: 1px;
+  height: clamp(40px, 6vw, 70px);
+  background: var(--linea-2);
+  margin: 34px auto;
+}
+.titulo__lead {
+  max-width: 620px;
+  margin: 0 auto;
+  font-size: clamp(16px, 1.5vw, 19px);
+  line-height: 1.8;
+  color: var(--tierra-2);
+}
+.titulo__precio {
+  margin-top: 36px;
+  font-family: var(--display);
+  font-size: clamp(26px, 3.6vw, 44px);
+  color: var(--tierra);
+}
+.titulo__precio small {
+  font-family: var(--sans);
+  font-size: 0.34em;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  color: var(--tierra-3);
+  vertical-align: super;
+}
+.titulo__id {
+  margin-top: 10px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--tierra-3);
+}
+
+/* tríptico bajo el título — el umbral, la estancia, la luz */
+.triptico {
+  max-width: var(--maxw);
+  margin: clamp(48px, 7vw, 84px) auto 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(14px, 2vw, 26px);
+  text-align: left;
+}
+.triptico figure { position: relative; }
+.triptico img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 2px;
+}
+.triptico figure:nth-child(2) { transform: translateY(clamp(16px, 2.4vw, 34px)); }
+.triptico figcaption {
+  margin-top: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--tierra-3);
+}
+@media (max-width: 640px) {
+  .triptico { grid-template-columns: 1fr; }
+  .triptico figure:nth-child(2) { transform: none; }
+  .triptico img { aspect-ratio: 16 / 10; }
+}
+
+/* ══════════════════════════════════════════════════════
+   FICHA TÉCNICA
+   ══════════════════════════════════════════════════════ */
+.ficha {
+  padding: 0 var(--pad) clamp(24px, 3vw, 40px);
+}
+.ficha__inner { max-width: var(--maxw); margin: 0 auto; }
+.ficha__stats {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  border-top: 1px solid var(--linea-2);
+  border-bottom: 1px solid var(--linea-2);
+}
+.ficha__stat {
+  text-align: center;
+  padding: clamp(24px, 3vw, 42px) 12px;
+  border-right: 1px solid var(--linea);
+}
+.ficha__stat:last-child { border-right: none; }
+.ficha__v {
+  font-family: var(--display);
+  font-size: clamp(26px, 3.4vw, 46px);
+  line-height: 1;
+  color: var(--tierra);
+}
+.ficha__k {
+  margin-top: 10px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--tierra-3);
+}
+@media (max-width: 900px) {
+  .ficha__stats { grid-template-columns: repeat(3, 1fr); }
+  .ficha__stat:nth-child(3) { border-right: none; }
+  .ficha__stat:nth-child(-n+3) { border-bottom: 1px solid var(--linea); }
+}
+@media (max-width: 520px) {
+  .ficha__stats { grid-template-columns: repeat(2, 1fr); }
+  .ficha__stat { border-right: 1px solid var(--linea) !important; border-bottom: 1px solid var(--linea); }
+  .ficha__stat:nth-child(even) { border-right: none !important; }
+  .ficha__stat:nth-last-child(-n+2) { border-bottom: none; }
+}
+
+.ficha__detalle {
+  margin-top: clamp(40px, 6vw, 72px);
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0 clamp(40px, 6vw, 90px);
+}
+.ficha__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 20px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--linea);
+  font-size: 14px;
+}
+.ficha__row .k {
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--tierra-3);
+}
+.ficha__row .v { font-family: var(--display); font-size: 17px; color: var(--tierra); text-align: right; }
+.ficha__row .v em { font-style: normal; color: var(--barro); }
+@media (max-width: 760px) { .ficha__detalle { grid-template-columns: 1fr; } }
+
+
+/* ══════════════════════════════════════════════════════
+   DESCRIPCIÓN
+   ══════════════════════════════════════════════════════ */
+.descripcion {
+  background: var(--blanco);
+  border-top: 1px solid var(--linea);
+  border-bottom: 1px solid var(--linea);
+  padding: clamp(56px, 7vw, 96px) var(--pad) clamp(48px, 6vw, 80px);
+}
+.descripcion__grid {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: clamp(40px, 6vw, 100px);
+}
+.descripcion__titulo {
+  font-family: var(--display);
+  font-size: clamp(34px, 4.6vw, 64px);
+  line-height: 1.12;
+  color: var(--tierra);
+  position: sticky;
+  top: 110px;
+}
+.descripcion__titulo em { font-style: normal; color: var(--barro); display: block; }
+.descripcion__cuerpo p {
+  color: var(--tierra-2);
+  font-size: clamp(16px, 1.4vw, 18px);
+  line-height: 1.9;
+  margin-bottom: 22px;
+}
+.descripcion__cuerpo p:first-of-type::first-letter {
+  font-family: var(--display);
+  font-size: 4.6em;
+  float: left;
+  line-height: 0.82;
+  margin: 6px 16px 0 0;
+  color: var(--barro);
+}
+
+/* fotos intercaladas que acompañan cada párrafo */
+.descripcion__figs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(12px, 1.6vw, 22px);
+  margin: 30px 0 38px;
+}
+.descripcion__figs figure { position: relative; }
+.descripcion__figs img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 2px;
+}
+.descripcion__figs figcaption {
+  margin-top: 10px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--tierra-3);
+}
+/* variante grande: cada foto ocupa todo el ancho de la columna */
+.descripcion__figs--grande { grid-template-columns: 1fr; gap: clamp(18px, 2.4vw, 30px); }
+.descripcion__figs--grande img { aspect-ratio: 16 / 9.5; }
+@media (max-width: 560px) { .descripcion__figs { grid-template-columns: 1fr; } }
+
+/* banda centrada a lo ancho de la página — rompe la columna izquierda */
+.descripcion__banda {
+  max-width: 1080px;
+  margin: clamp(40px, 6vw, 64px) auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(16px, 2.2vw, 28px);
+}
+.descripcion__banda figure { position: relative; }
+.descripcion__banda img {
+  width: 100%;
+  aspect-ratio: 4 / 3.1;
+  object-fit: cover;
+  border-radius: 2px;
+}
+.descripcion__banda figcaption {
+  margin-top: 10px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--tierra-3);
+  text-align: center;
+}
+@media (max-width: 640px) { .descripcion__banda { grid-template-columns: 1fr; } }
+
+/* párrafo final centrado + panorámica */
+.descripcion__resto {
+  max-width: 760px;
+  margin: 0 auto;
+}
+.descripcion__resto p {
+  color: var(--tierra-2);
+  font-size: clamp(16px, 1.4vw, 18px);
+  line-height: 1.9;
+}
+.descripcion__panorama {
+  position: relative;
+  max-width: 1080px;
+  margin: clamp(32px, 4vw, 48px) auto 0;
+}
+.descripcion__panorama img {
+  width: 100%;
+  aspect-ratio: 21 / 9;
+  object-fit: cover;
+  border-radius: 2px;
+}
+.descripcion__panorama figcaption {
+  margin-top: 10px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--tierra-3);
+  text-align: center;
+}
+
+@media (max-width: 860px) {
+  .descripcion__grid { grid-template-columns: 1fr; }
+  .descripcion__titulo { position: static; }
+}
+
+/* ══════════════════════════════════════════════════════
+   ELEMENTOS — secciones de la propiedad
+   ══════════════════════════════════════════════════════ */
+.elementos { padding: clamp(56px, 7vw, 90px) 0 0; }
+.elementos__head {
+  text-align: center;
+  padding: 0 var(--pad);
+  margin-bottom: clamp(40px, 5vw, 64px);
+}
+.elementos__eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: var(--barro);
+  margin-bottom: 20px;
+}
+.elementos__titulo {
+  font-family: var(--display);
+  font-size: clamp(36px, 5.4vw, 74px);
+  line-height: 1.1;
+}
+
+.elemento {
+  max-width: var(--maxw);
+  margin: 0 auto clamp(72px, 9vw, 120px);
+  padding: 0 var(--pad);
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: clamp(36px, 5vw, 80px);
+  align-items: center;
+}
+.elemento--flip { grid-template-columns: 1fr 1.35fr; }
+.elemento--flip .elemento__mediawrap { order: 2; }
+.elemento--flip .elemento__copy { order: 1; }
+
+.elemento__media {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 5 / 5.4;
+  border-radius: 2px;
+}
+.elemento__media img {
+  width: 100%;
+  height: 112%;
+  object-fit: cover;
+  will-change: transform;
+}
+.elemento__media--ancho { aspect-ratio: 16 / 12; }
+
+/* segunda foto flotante que complementa al elemento */
+.elemento__mediawrap { position: relative; }
+.elemento__extra {
+  position: absolute;
+  bottom: -34px;
+  right: clamp(-20px, -1.8vw, -30px);
+  width: 48%;
+  border: 6px solid var(--arena);
+  border-radius: 2px;
+  overflow: hidden;
+  box-shadow: 0 26px 54px -22px rgba(41, 38, 31, 0.45);
+  z-index: 3;
+}
+.elemento__extra img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.elemento__extra figcaption {
+  position: absolute;
+  bottom: 8px;
+  left: 10px;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #fff;
+  text-shadow: 0 1px 8px rgba(0,0,0,0.6);
+}
+@media (max-width: 860px) {
+  .elemento__extra { right: 12px; bottom: -20px; }
+}
+.elemento__num {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  font-family: var(--display);
+  font-size: 13px;
+  letter-spacing: 0.3em;
+  color: #fff;
+  background: rgba(41, 38, 31, 0.5);
+  backdrop-filter: blur(6px);
+  padding: 8px 14px;
+  border-radius: 99px;
+  z-index: 2;
+}
+
+.elemento__kicker {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--barro);
+  margin-bottom: 16px;
+}
+.elemento__titulo {
+  font-family: var(--display);
+  font-size: clamp(32px, 4.4vw, 58px);
+  line-height: 1.08;
+  margin-bottom: 22px;
+}
+.elemento__texto {
+  color: var(--tierra-2);
+  font-size: clamp(15px, 1.35vw, 17px);
+  line-height: 1.85;
+  max-width: 470px;
+  margin-bottom: 26px;
+}
+.elemento__notas {
+  list-style: none;
+  max-width: 470px;
+}
+.elemento__notas li {
+  display: flex;
+  gap: 14px;
+  align-items: baseline;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--linea);
+  font-size: 14px;
+  color: var(--tierra-2);
+}
+.elemento__notas li::before {
+  content: '';
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--barro);
+  flex-shrink: 0;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 860px) {
+  .elemento { grid-template-columns: 1fr; gap: 36px; }
+  .elemento--flip .elemento__media { order: 1; }
+  .elemento--flip .elemento__copy { order: 2; }
+}
+
+/* ══════════════════════════════════════════════════════
+   CARRUSEL DE FOTOS — río continuo
+   ══════════════════════════════════════════════════════ */
+.rio {
+  background: var(--blanco);
+  border-top: 1px solid var(--linea);
+  border-bottom: 1px solid var(--linea);
+  padding: clamp(52px, 7vw, 84px) 0;
+  overflow: hidden;
+}
+.rio__head {
+  text-align: center;
+  padding: 0 var(--pad);
+  margin-bottom: clamp(30px, 4vw, 48px);
+}
+.rio__eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: var(--barro);
+  margin-bottom: 18px;
+}
+.rio__titulo {
+  font-family: var(--display);
+  font-size: clamp(32px, 4.6vw, 60px);
+  line-height: 1.1;
+}
+.rio__nota {
+  margin-top: 12px;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--tierra-3);
+}
+
+.rio__viewport { cursor: grab; }
+.rio__viewport.arrastrando { cursor: grabbing; }
+.rio__track {
+  display: flex;
+  gap: clamp(14px, 2vw, 26px);
+  width: max-content;
+  padding: 0 var(--pad);
+  will-change: transform;
+}
+.rio__card {
+  position: relative;
+  flex: 0 0 auto;
+  width: clamp(250px, 30vw, 430px);
+  border-radius: 2px;
+  overflow: hidden;
+  user-select: none;
+}
+.rio__card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  pointer-events: none;
+  transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.rio__card:hover img { transform: scale(1.045); }
+.rio__card figcaption {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  padding: 40px 16px 12px;
+  background: linear-gradient(180deg, transparent, rgba(41, 38, 31, 0.68));
+  color: #fff;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* ══════════════════════════════════════════════════════
+   UBICACIÓN
+   ══════════════════════════════════════════════════════ */
+.lugar {
+  padding: clamp(56px, 8vw, 100px) var(--pad);
+}
+.lugar__grid {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(40px, 6vw, 90px);
+  align-items: center;
+}
+.lugar__eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: var(--barro);
+  margin-bottom: 18px;
+}
+.lugar__titulo {
+  font-family: var(--display);
+  font-size: clamp(34px, 4.6vw, 62px);
+  line-height: 1.1;
+  margin-bottom: 20px;
+}
+.lugar__texto { color: var(--tierra-2); max-width: 480px; margin-bottom: 28px; }
+.lugar__lista { list-style: none; max-width: 480px; }
+.lugar__lista li {
+  display: flex;
+  gap: 14px;
+  align-items: baseline;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--linea);
+  font-size: 14px;
+  color: var(--tierra-2);
+}
+.lugar__lista li::before {
+  content: '';
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--barro);
+  flex-shrink: 0;
+  transform: translateY(-2px);
+}
+.lugar__media {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(14px, 2vw, 22px);
+}
+.lugar__fachada { position: relative; }
+.lugar__fachada img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 2px;
+}
+.lugar__fachada figcaption {
+  margin-top: 10px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--tierra-3);
+}
+.lugar__mapa {
+  aspect-ratio: 16 / 9;
+  border-radius: 2px;
+  overflow: hidden;
+  border: 1px solid var(--linea);
+  position: relative;
+  z-index: 1;
+}
+#mapaZona { width: 100%; height: 100%; background: var(--arena-2); }
+/* tiles en tono sepia suave, acorde a la paleta */
+#mapaZona .leaflet-tile-pane { filter: grayscale(88%) sepia(16%) opacity(0.92); }
+.lugar__aviso {
+  margin-top: 10px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--tierra-3);
+}
+@media (max-width: 860px) { .lugar__grid { grid-template-columns: 1fr; } }
+
+/* ══════════════════════════════════════════════════════
+   CIERRE
+   ══════════════════════════════════════════════════════ */
+.cierre {
+  position: relative;
+  background: #1D1913;
+  color: #F3EEE4;
+  text-align: center;
+  padding: clamp(72px, 10vw, 130px) var(--pad);
+  overflow: hidden;
+}
+.cierre::before {
+  content: '';
+  position: absolute;
+  top: -30%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 860px; height: 860px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(169, 113, 75, 0.16) 0%, transparent 62%);
+  pointer-events: none;
+}
+.cierre__eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: #CE9668;
+  margin-bottom: 24px;
+}
+.cierre__titulo {
+  font-family: var(--display);
+  font-size: clamp(38px, 6.4vw, 96px);
+  line-height: 1.06;
+  max-width: 900px;
+  margin: 0 auto 22px;
+}
+.cierre__sub {
+  color: rgba(243, 238, 228, 0.72);
+  max-width: 480px;
+  margin: 0 auto 46px;
+  font-size: 16px;
+  line-height: 1.8;
+}
+.cierre__botones {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.boton {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 17px 34px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  transition: all 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  border: 1px solid transparent;
+}
+.boton svg { width: 17px; height: 17px; }
+.boton--barro { background: var(--barro); color: #fff; }
+.boton--barro:hover { background: var(--barro-2); transform: translateY(-2px); }
+.boton--fantasma { border-color: rgba(243, 238, 228, 0.35); color: #F3EEE4; }
+.boton--fantasma:hover { background: #F3EEE4; color: #1D1913; }
+.cierre__contacto {
+  margin-top: 44px;
+  display: flex;
+  justify-content: center;
+  gap: 14px 36px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(243, 238, 228, 0.55);
+}
+.cierre__contacto a:hover { color: #CE9668; }
+
+/* ══════════════════════════════════════════════════════
+   PIE
+   ══════════════════════════════════════════════════════ */
+.pie {
+  background: #14110C;
+  color: rgba(243, 238, 228, 0.5);
+  padding: 30px var(--pad);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 30px;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.pie a:hover { color: #CE9668; }
+
+/* ══════════════════════════════════════════════════════
+   ANIMACIONES DE ENTRADA
+   ══════════════════════════════════════════════════════ */
+.rev {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.rev.in { opacity: 1; transform: translateY(0); }
+.rev--d1 { transition-delay: 0.12s; }
+.rev--d2 { transition-delay: 0.24s; }
+
+/* las fotos siempre visibles — sin animación de cortina que deje huecos */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  .elemento__media img { transform: none !important; }
+  .rio__track { transform: none !important; }
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.693.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
+    <symbol id="flecha" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <a href="#" class="nav__logo">Montana Realty</a>
+  <div class="nav__links">
+    <a href="#ficha">Ficha</a>
+    <a href="#descripcion">La casa</a>
+    <a href="#elementos">Espacios</a>
+    <a href="#galeria">Galería</a>
+    <a href="#lugar">Ubicación</a>
+  </div>
+  <a href="#cierre" class="nav__cta">Agendar visita</a>
+</nav>
+
+<!-- HERO — solo el video -->
+<section class="hero">
+  <!-- El src lo asigna JS: Full HD en escritorio, versión ligera en móvil -->
+  <video class="hero__video"
+         id="heroVideo"
+         autoplay muted loop playsinline disablepictureinpicture
+         poster="img/hero-poster.jpg"
+         preload="auto">
+  </video>
+  <div class="hero__degradado"></div>
+  <div class="hero__cue">Descubrir</div>
+</section>
+
+<!-- TÍTULO -->
+<section class="titulo">
+  <div class="titulo__eyebrow rev">Los Colorines · San Pedro Garza García</div>
+  <h1 class="titulo__h1" id="tituloH1">
+    <span class="palabra"><span>Casa</span></span>
+    <span class="palabra"><span>Colorines</span></span>
+  </h1>
+  <div class="titulo__linea rev"></div>
+  <p class="titulo__lead rev">
+    Una casa pensada como un todo: la luz que entra por los arcos, la madera que
+    da calidez, el agua que serena y la energía del sol que la sostiene.
+    444 m² en equilibrio, sobre una esquina de doble frente.
+  </p>
+  <div class="titulo__precio rev rev--d1">$26,900,000 <small>MXN</small></div>
+  <div class="titulo__id rev rev--d1">En venta · EB-WM6420</div>
+
+  <div class="triptico">
+    <figure class="rev">
+      <img src="img/fachada-esquina.jpg" alt="Fachada naranja de Casa Colorines en esquina, con agaves al frente" loading="lazy" />
+      <figcaption>La esquina</figcaption>
+    </figure>
+    <figure class="rev rev--d1">
+      <img src="img/puertas-vestibulo.jpg" alt="Puertas dobles de madera sólida hacia el vestíbulo" loading="lazy" />
+      <figcaption>El umbral</figcaption>
+    </figure>
+    <figure class="rev rev--d2">
+      <img src="img/desayunador-atardecer.jpg" alt="Desayunador con luz de atardecer" loading="lazy" />
+      <figcaption>La luz de la tarde</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- FICHA TÉCNICA -->
+<section class="ficha" id="ficha">
+  <div class="ficha__inner">
+    <div class="ficha__stats rev">
+      <div class="ficha__stat"><div class="ficha__v">4</div><div class="ficha__k">Recámaras</div></div>
+      <div class="ficha__stat"><div class="ficha__v">4.5</div><div class="ficha__k">Baños</div></div>
+      <div class="ficha__stat"><div class="ficha__v">444</div><div class="ficha__k">m² construidos</div></div>
+      <div class="ficha__stat"><div class="ficha__v">397</div><div class="ficha__k">m² de terreno</div></div>
+      <div class="ficha__stat"><div class="ficha__v">4</div><div class="ficha__k">Estacionamientos</div></div>
+      <div class="ficha__stat"><div class="ficha__v">21</div><div class="ficha__k">Paneles solares</div></div>
+    </div>
+
+    <div class="ficha__detalle">
+      <div>
+        <div class="ficha__row rev"><span class="k">Posición del lote</span><span class="v"><em>Esquina · doble frente</em></span></div>
+        <div class="ficha__row rev"><span class="k">Frente del terreno</span><span class="v">29.04 m</span></div>
+        <div class="ficha__row rev"><span class="k">Fondo del terreno</span><span class="v">31.57 m</span></div>
+        <div class="ficha__row rev"><span class="k">Niveles</span><span class="v">2</span></div>
+      </div>
+      <div>
+        <div class="ficha__row rev"><span class="k">Clima central</span><span class="v">3 zonas · calefacción</span></div>
+        <div class="ficha__row rev"><span class="k">Alberca</span><span class="v">Privada · con terraza</span></div>
+        <div class="ficha__row rev"><span class="k">Condición</span><span class="v">Excelente</span></div>
+        <div class="ficha__row rev"><span class="k">ID del listing</span><span class="v">EB-WM6420</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- DESCRIPCIÓN -->
+<section class="descripcion" id="descripcion">
+  <div class="descripcion__grid">
+    <h2 class="descripcion__titulo rev">Amplitud, privacidad<em>y equilibrio.</em></h2>
+    <div class="descripcion__cuerpo">
+      <p class="rev">
+        Casa Colorines reúne amplitud, privacidad y una distribución pensada para
+        disfrutar cada espacio. Ubicada en esquina con doble frente, sobre una
+        calle privada y tranquila, la residencia se encuentra en un excelente
+        estado de conservación.
+      </p>
+      <div class="descripcion__figs descripcion__figs--grande">
+        <figure class="rev">
+          <img src="img/recibidor-arte.jpg" alt="Recibidor amplio con arte huichol y piso italiano" loading="lazy" />
+          <figcaption>El recibidor</figcaption>
+        </figure>
+        <figure class="rev rev--d1">
+          <img src="img/comedor-formal.jpg" alt="Comedor formal con duela de madera" loading="lazy" />
+          <figcaption>El comedor</figcaption>
+        </figure>
+      </div>
+      <p class="rev">
+        La planta baja recibe con un amplio recibidor que conecta con una doble
+        sala de doble altura y comedor, además de antecomedor, cocina con
+        cubiertas de granito, alacena, lavandería y un estudio con baño completo
+        que puede adaptarse como cuarta recámara. En el exterior, la terraza, la
+        alberca, el asador y la barra de servicio forman un solo espacio para
+        recibir — abierto, techado y en calma.
+      </p>
+    </div>
+  </div>
+
+  <!-- banda centrada: rompe la columna para equilibrar la composición -->
+  <div class="descripcion__banda">
+    <figure class="rev">
+      <img src="img/cocina-granito.jpg" alt="Cocina con cubiertas de granito y tragaluz" loading="lazy" />
+      <figcaption>La cocina · granito</figcaption>
+    </figure>
+    <figure class="rev rev--d1">
+      <img src="img/antecomedor.jpg" alt="Antecomedor junto a la cocina" loading="lazy" />
+      <figcaption>El antecomedor</figcaption>
+    </figure>
+  </div>
+
+  <div class="descripcion__resto">
+    <p class="rev">
+      Arriba, tres recámaras con baño completo; la principal y una secundaria
+      con vestidor. Pisos italianos, duela y escaleras de madera sólida,
+      amplios ventanales, clima central en tres zonas, 21 paneles solares y
+      cisterna: cada sistema pensado para que la casa funcione como un todo.
+    </p>
+  </div>
+  <figure class="descripcion__panorama">
+    <img src="img/bano-principal.jpg" alt="Baño principal con doble lavabo" loading="lazy" />
+    <figcaption>El baño principal · doble lavabo</figcaption>
+  </figure>
+</section>
+
+<!-- ELEMENTOS -->
+<section class="elementos" id="elementos">
+  <div class="elementos__head">
+    <div class="elementos__eyebrow rev">Los espacios</div>
+    <h2 class="elementos__titulo rev">Cuatro elementos,<br>una sola casa.</h2>
+  </div>
+
+  <!-- 01 LA LUZ -->
+  <div class="elemento">
+    <div class="elemento__mediawrap">
+      <figure class="elemento__media" data-parallax>
+        <span class="elemento__num">01</span>
+        <img src="img/sala-doble-altura.jpg" alt="Doble sala de doble altura con ventanales arqueados" loading="lazy" />
+      </figure>
+      <figure class="elemento__extra rev rev--d2">
+        <img src="img/sala-principal.jpg" alt="Sala principal con candiles y ventanales arqueados" loading="lazy" />
+        <figcaption>La sala principal</figcaption>
+      </figure>
+    </div>
+    <div class="elemento__copy">
+      <div class="elemento__kicker rev">La luz</div>
+      <h3 class="elemento__titulo rev">La sala respira<br>a doble altura.</h3>
+      <p class="elemento__texto rev">
+        Los ventanales arqueados bañan la doble sala desde la mañana. La escalera
+        de madera sólida sube junto al librero empotrado, y el espacio completo
+        se percibe abierto, continuo, sin esquinas muertas.
+      </p>
+      <ul class="elemento__notas rev rev--d1">
+        <li>Doble sala a doble altura</li>
+        <li>Comedor formal y antecomedor</li>
+        <li>Recibidor amplio con piso italiano</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 02 LA TIERRA -->
+  <div class="elemento elemento--flip">
+    <div class="elemento__mediawrap">
+      <figure class="elemento__media" data-parallax>
+        <span class="elemento__num">02</span>
+        <img src="img/estudio-biblioteca.jpg" alt="Estudio con biblioteca de madera" loading="lazy" />
+      </figure>
+      <figure class="elemento__extra rev rev--d2">
+        <img src="img/escalera-librero.jpg" alt="Escalera de madera sólida junto al librero de doble altura" loading="lazy" />
+        <figcaption>La escalera · madera sólida</figcaption>
+      </figure>
+    </div>
+    <div class="elemento__copy">
+      <div class="elemento__kicker rev">La tierra</div>
+      <h3 class="elemento__titulo rev">Madera que<br>da calidez.</h3>
+      <p class="elemento__texto rev">
+        Duela y escaleras de madera sólida, biblioteca de piso a techo y un
+        estudio con baño completo que se convierte, si la vida lo pide, en la
+        cuarta recámara de la planta baja.
+      </p>
+      <ul class="elemento__notas rev rev--d1">
+        <li>Estudio / family room con baño</li>
+        <li>Cocina con cubiertas de granito y alacena</li>
+        <li>Pisos italianos y duela de madera</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 03 EL AGUA -->
+  <div class="elemento">
+    <div class="elemento__mediawrap">
+      <figure class="elemento__media elemento__media--ancho" data-parallax>
+        <span class="elemento__num">03</span>
+        <img src="img/alberca-noche.jpg" alt="Alberca al anochecer con faroles" loading="lazy" />
+      </figure>
+      <figure class="elemento__extra rev rev--d2">
+        <img src="img/terraza-barra.jpg" alt="Terraza con asador y barra de servicio" loading="lazy" />
+        <figcaption>La terraza · asador</figcaption>
+      </figure>
+    </div>
+    <div class="elemento__copy">
+      <div class="elemento__kicker rev">El agua</div>
+      <h3 class="elemento__titulo rev">La alberca,<br>al caer la tarde.</h3>
+      <p class="elemento__texto rev">
+        El exterior integra alberca, terraza, asador y barra de servicio en un
+        solo gesto. Áreas abiertas y techadas que reciben todo el año, con los
+        faroles encendidos cuando baja el sol.
+      </p>
+      <ul class="elemento__notas rev rev--d1">
+        <li>Alberca privada con terraza</li>
+        <li>Asador con barra de servicio</li>
+        <li>Cuarto de servicio con baño completo</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 04 LA ENERGÍA / EL DESCANSO -->
+  <div class="elemento elemento--flip">
+    <div class="elemento__mediawrap">
+      <figure class="elemento__media" data-parallax>
+        <span class="elemento__num">04</span>
+        <img src="img/recamara-principal.jpg" alt="Recámara principal con duela" loading="lazy" />
+      </figure>
+      <figure class="elemento__extra rev rev--d2">
+        <img src="img/bano-principal.jpg" alt="Baño principal con doble lavabo" loading="lazy" />
+        <figcaption>El baño principal</figcaption>
+      </figure>
+    </div>
+    <div class="elemento__copy">
+      <div class="elemento__kicker rev">La energía · el descanso</div>
+      <h3 class="elemento__titulo rev">Dormir bien,<br>vivir mejor.</h3>
+      <p class="elemento__texto rev">
+        En la planta alta, tres recámaras con baño completo — la principal y una
+        secundaria con vestidor. Abajo del techo, 21 paneles solares y clima
+        central en tres zonas mantienen la casa eficiente y en silencio.
+      </p>
+      <ul class="elemento__notas rev rev--d1">
+        <li>3 recámaras en planta alta, todas con baño</li>
+        <li>21 paneles solares en operación</li>
+        <li>Cisterna con hidroneumático</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CARRUSEL — río de fotos -->
+<section class="rio" id="galeria">
+  <div class="rio__head">
+    <div class="rio__eyebrow rev">Galería</div>
+    <h2 class="rio__titulo rev">Un recorrido en calma.</h2>
+    <div class="rio__nota rev">22 fotografías · arrastra para navegar</div>
+  </div>
+  <div class="rio__viewport" id="rioViewport">
+    <div class="rio__track" id="rioTrack">
+      <figure class="rio__card"><img src="img/fachada-esquina.jpg" alt="Fachada en esquina" loading="lazy" /><figcaption>Fachada · esquina</figcaption></figure>
+      <figure class="rio__card"><img src="img/fachada-calle.jpg" alt="Fachada sobre la calle" loading="lazy" /><figcaption>Fachada · calle privada</figcaption></figure>
+      <figure class="rio__card"><img src="img/sala-doble-altura.jpg" alt="Doble sala" loading="lazy" /><figcaption>Doble sala</figcaption></figure>
+      <figure class="rio__card"><img src="img/sala-principal.jpg" alt="Sala principal" loading="lazy" /><figcaption>Sala principal</figcaption></figure>
+      <figure class="rio__card"><img src="img/sala-chimenea.jpg" alt="Sala con chimenea" loading="lazy" /><figcaption>Sala · chimenea</figcaption></figure>
+      <figure class="rio__card"><img src="img/escalera-librero.jpg" alt="Escalera y librero" loading="lazy" /><figcaption>Escalera · librero</figcaption></figure>
+      <figure class="rio__card"><img src="img/recibidor-arte.jpg" alt="Recibidor" loading="lazy" /><figcaption>Recibidor</figcaption></figure>
+      <figure class="rio__card"><img src="img/puertas-vestibulo.jpg" alt="Vestíbulo" loading="lazy" /><figcaption>Vestíbulo</figcaption></figure>
+      <figure class="rio__card"><img src="img/vestibulo-sala.jpg" alt="Vestíbulo hacia la sala" loading="lazy" /><figcaption>Vestíbulo · sala</figcaption></figure>
+      <figure class="rio__card"><img src="img/comedor-formal.jpg" alt="Comedor formal" loading="lazy" /><figcaption>Comedor formal</figcaption></figure>
+      <figure class="rio__card"><img src="img/antecomedor.jpg" alt="Antecomedor" loading="lazy" /><figcaption>Antecomedor</figcaption></figure>
+      <figure class="rio__card"><img src="img/cocina-granito.jpg" alt="Cocina" loading="lazy" /><figcaption>Cocina</figcaption></figure>
+      <figure class="rio__card"><img src="img/desayunador-atardecer.jpg" alt="Desayunador" loading="lazy" /><figcaption>Desayunador</figcaption></figure>
+      <figure class="rio__card"><img src="img/estudio-biblioteca.jpg" alt="Estudio" loading="lazy" /><figcaption>Estudio</figcaption></figure>
+      <figure class="rio__card"><img src="img/estancia-ventanal.jpg" alt="Estancia" loading="lazy" /><figcaption>Estancia</figcaption></figure>
+      <figure class="rio__card"><img src="img/terraza-barra.jpg" alt="Terraza" loading="lazy" /><figcaption>Terraza · asador</figcaption></figure>
+      <figure class="rio__card"><img src="img/alberca-noche.jpg" alt="Alberca" loading="lazy" /><figcaption>Alberca</figcaption></figure>
+      <figure class="rio__card"><img src="img/recamara-principal.jpg" alt="Recámara principal" loading="lazy" /><figcaption>Recámara principal</figcaption></figure>
+      <figure class="rio__card"><img src="img/recamara-secundaria.jpg" alt="Recámara secundaria" loading="lazy" /><figcaption>Recámara secundaria</figcaption></figure>
+      <figure class="rio__card"><img src="img/pasillo-duela.jpg" alt="Pasillo de duela en planta alta" loading="lazy" /><figcaption>Pasillo · planta alta</figcaption></figure>
+      <figure class="rio__card"><img src="img/bano-principal.jpg" alt="Baño principal" loading="lazy" /><figcaption>Baño principal</figcaption></figure>
+      <figure class="rio__card"><img src="img/medio-bano.jpg" alt="Medio baño con ventana de arco" loading="lazy" /><figcaption>Medio baño</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- UBICACIÓN -->
+<section class="lugar" id="lugar">
+  <div class="lugar__grid">
+    <div>
+      <div class="lugar__eyebrow rev">Ubicación</div>
+      <h2 class="lugar__titulo rev">Los Colorines,<br>San Pedro.</h2>
+      <p class="lugar__texto rev">
+        Una colonia arbolada y consolidada de San Pedro Garza García, sobre una
+        calle privada y tranquila, con la Sierra Madre de fondo y los corredores
+        del municipio a minutos.
+      </p>
+      <ul class="lugar__lista">
+        <li class="rev">Conexión a Av. Vasconcelos</li>
+        <li class="rev">Cerca de Calzada del Valle</li>
+        <li class="rev">A minutos de Centrito Valle</li>
+        <li class="rev">Colegios y hospitales cercanos</li>
+        <li class="rev">A faldas del Parque Ecológico Chipinque</li>
+      </ul>
+    </div>
+    <div class="lugar__media">
+      <figure class="lugar__fachada rev">
+        <img src="img/fachada-calle.jpg" alt="Fachada de Casa Colorines sobre la calle privada y arbolada" loading="lazy" />
+        <figcaption>La casa, sobre su calle privada</figcaption>
+      </figure>
+      <div class="lugar__mapa rev">
+        <div id="mapaZona" role="img" aria-label="Mapa de la zona de Los Colorines, San Pedro Garza García. Por privacidad se muestra únicamente el área aproximada."></div>
+      </div>
+      <p class="lugar__aviso rev">Por privacidad se muestra la zona aproximada, no la dirección exacta.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CIERRE -->
+<section class="cierre" id="cierre">
+  <div class="cierre__eyebrow rev">Visita privada · Solo con cita</div>
+  <h2 class="cierre__titulo rev">Hay casas que se explican.<br>Esta se camina.</h2>
+  <p class="cierre__sub rev rev--d1">
+    Agenda una visita y recorre Casa Colorines en persona. Un asesor de
+    Montana Realty te acompaña y resuelve todo en el momento.
+  </p>
+  <div class="cierre__botones rev rev--d1">
+    <a class="boton boton--barro" href="https://wa.me/528123532365?text=Hola%2C%20me%20interesa%20Casa%20Colorines%20(EB-WM6420).%20Me%20gustar%C3%ADa%20agendar%20una%20visita%20privada." target="_blank" rel="noopener">
+      <svg><use href="#wa"/></svg>
+      Agendar por WhatsApp
+    </a>
+    <a class="boton boton--fantasma" href="tel:+528123532365">
+      Llamar al asesor
+      <svg><use href="#flecha"/></svg>
+    </a>
+  </div>
+  <div class="cierre__contacto rev rev--d2">
+    <a href="tel:+528123532365">+52 81 2353 2365</a>
+    <a href="mailto:contacto@montana-realty-co.com">contacto@montana-realty-co.com</a>
+    <span>EB-WM6420</span>
+  </div>
+</section>
+
+<!-- PIE -->
+<footer class="pie">
+  <span>© 2026 Montana Realty Co.</span>
+  <a href="https://montanaweb.vercel.app/" target="_blank" rel="noopener">Sitio principal</a>
+  <span>San Pedro Garza García · N.L.</span>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+// ═══════════════════════════════════════════
+// MAPA DE ZONA — círculo sobre Los Colorines,
+// sin pin ni dirección exacta (política EB)
+// ═══════════════════════════════════════════
+const zonaCentro = [25.6310, -100.3452];
+const mapa = L.map('mapaZona', {
+  center: zonaCentro,
+  zoom: 15,
+  scrollWheelZoom: false,   // no secuestrar el scroll de la página
+  attributionControl: true,
+});
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  maxZoom: 17,
+  minZoom: 13,
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+}).addTo(mapa);
+L.circle(zonaCentro, {
+  radius: 420,
+  color: '#A9714B',
+  weight: 1.5,
+  opacity: 0.85,
+  fillColor: '#A9714B',
+  fillOpacity: 0.16,
+}).addTo(mapa);
+
+// ═══════════════════════════════════════════
+// VIDEO AUTOPLAY RESCUE (playbook Carrizalejo)
+// ═══════════════════════════════════════════
+function ensureVideoPlay(videoEl) {
+  if (!videoEl) return;
+  videoEl.muted = true;
+  videoEl.setAttribute('muted', '');
+  videoEl.playsInline = true;
+  videoEl.setAttribute('playsinline', '');
+  const tryPlay = () => {
+    const p = videoEl.play();
+    if (p !== undefined) {
+      p.catch(() => {
+        const go = () => { videoEl.play().catch(() => {}); };
+        window.addEventListener('touchstart', go, { once: true, passive: true });
+        window.addEventListener('click', go, { once: true });
+        window.addEventListener('scroll', go, { once: true, passive: true });
+      });
+    }
+  };
+  if (videoEl.readyState >= 2) tryPlay();
+  else videoEl.addEventListener('loadeddata', tryPlay, { once: true });
+}
+const heroVideo = document.getElementById('heroVideo');
+heroVideo.src = Math.min(window.screen.width, window.innerWidth) <= 700
+  ? 'colorines-hero-mobile.mp4'
+  : 'colorines-hero.mp4';
+ensureVideoPlay(heroVideo);
+
+// ═══════════════════════════════════════════
+// NAV — transparente sobre el video
+// ═══════════════════════════════════════════
+const nav = document.getElementById('nav');
+const hero = document.querySelector('.hero');
+function navState() {
+  nav.classList.toggle('solid', window.scrollY > hero.offsetHeight - 80);
+}
+window.addEventListener('scroll', navState, { passive: true });
+navState();
+
+// ═══════════════════════════════════════════
+// REVEALS
+// ═══════════════════════════════════════════
+// dispara ANTES de que el elemento entre al viewport (margen +20%)
+// para que nunca se vea espacio en blanco al scrollear rápido
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  });
+}, { threshold: 0.01, rootMargin: '0px 0px 20% 0px' });
+document.querySelectorAll('.rev').forEach(el => io.observe(el));
+
+// título palabra por palabra
+const tituloH1 = document.getElementById('tituloH1');
+const ioTitulo = new IntersectionObserver(([e]) => {
+  if (e.isIntersecting) { tituloH1.classList.add('in'); ioTitulo.disconnect(); }
+}, { threshold: 0.4 });
+ioTitulo.observe(tituloH1);
+
+// ═══════════════════════════════════════════
+// PARALLAX suave en imágenes de elementos
+// ═══════════════════════════════════════════
+const parallaxEls = document.querySelectorAll('[data-parallax] img');
+function parallax() {
+  const vh = window.innerHeight;
+  parallaxEls.forEach(img => {
+    const r = img.parentElement.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > vh) return;
+    const p = (r.top + r.height / 2 - vh / 2) / vh;  // -0.5 .. 0.5 aprox
+    img.style.transform = `translateY(${(p * -8).toFixed(2)}%)`;
+  });
+  requestAnimationFrame(parallax);
+}
+if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  requestAnimationFrame(parallax);
+}
+
+// ═══════════════════════════════════════════
+// RÍO DE FOTOS — deriva continua + drag
+// ═══════════════════════════════════════════
+const rioViewport = document.getElementById('rioViewport');
+const rioTrack = document.getElementById('rioTrack');
+
+// duplicar tarjetas para loop infinito
+rioTrack.innerHTML += rioTrack.innerHTML;
+
+let rioX = 0;
+let rioAncho = 0;
+let arrastrando = false;
+let inicioX = 0;
+let rioXInicio = 0;
+let velocidad = 0.4;  // px por frame en deriva
+
+function medirRio() { rioAncho = rioTrack.scrollWidth / 2; }
+medirRio();
+window.addEventListener('resize', medirRio);
+
+function rioLoop() {
+  if (!arrastrando) rioX -= velocidad;
+  // envolver
+  if (rioX <= -rioAncho) rioX += rioAncho;
+  if (rioX > 0) rioX -= rioAncho;
+  rioTrack.style.transform = `translateX(${rioX.toFixed(1)}px)`;
+  requestAnimationFrame(rioLoop);
+}
+if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  requestAnimationFrame(rioLoop);
+}
+
+rioViewport.addEventListener('pointerdown', (e) => {
+  arrastrando = true;
+  inicioX = e.clientX;
+  rioXInicio = rioX;
+  rioViewport.classList.add('arrastrando');
+  rioViewport.setPointerCapture(e.pointerId);
+});
+rioViewport.addEventListener('pointermove', (e) => {
+  if (!arrastrando) return;
+  rioX = rioXInicio + (e.clientX - inicioX);
+});
+function soltarRio() {
+  arrastrando = false;
+  rioViewport.classList.remove('arrastrando');
+}
+rioViewport.addEventListener('pointerup', soltarRio);
+rioViewport.addEventListener('pointercancel', soltarRio);
+</script>
+
+</body>
+</html>
